@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+# IDE / OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.code-workspace
+.DS_Store
+
+# Secrets and local settings
+.env
+appsettings.*.local.json

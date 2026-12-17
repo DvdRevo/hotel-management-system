@@ -1,0 +1,39 @@
+@HotelAPI_HostAddress = http://localhost:5190
+
+### Health check
+GET {{HotelAPI_HostAddress}}/health
+
+### List hotels
+GET {{HotelAPI_HostAddress}}/api/Hotel
+Accept: application/json
+
+### List available rooms for a hotel
+GET {{HotelAPI_HostAddress}}/api/Habitacion/disponibles?idHotel=1
+Accept: application/json
+
+### Log in (demo user created by database/02_seed.sql)
+POST {{HotelAPI_HostAddress}}/api/Login
+Content-Type: application/json
+
+{
+  "usuario": "admin",
+  "contrasena": "Admin123!"
+}
+
+### Create a reservation (check-out before check-in returns 400; an occupied room returns 409)
+POST {{HotelAPI_HostAddress}}/api/Reservacion
+Content-Type: application/json
+
+{
+  "idCliente": 1,
+  "idEmpleado": 1,
+  "idHotel": 1,
+  "idHabitacion": 1,
+  "fechaEntrada": "2026-12-20",
+  "fechaSalida": "2026-12-23",
+  "estado": "Confirmada",
+  "comentarios": "Late check-in"
+}
+
+### Delete a reservation (the room goes back to "Disponible")
+DELETE {{HotelAPI_HostAddress}}/api/Reservacion/1

@@ -1,0 +1,67 @@
+@model List<HotelMVC.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Empleados";
+}
+
+<h1 class="mb-4">Listado de Empleados</h1>
+
+<div class="mb-3 d-flex gap-2">
+
+    <a asp-controller="Empleado"
+       asp-action="Crear"
+       class="btn btn-success">
+        Nuevo Empleado
+    </a>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        &#8962; Regresar a Inicio
+    </a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Cargo</th>
+            <th>Telefono</th>
+            <th>Correo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var empleado in Model)
+        {
+            <tr>
+                <td>@empleado.IdEmpleado</td>
+                <td>@empleado.Nombre</td>
+                <td>@empleado.Apellido</td>
+                <td>@empleado.Cargo</td>
+                <td>@empleado.Telefono</td>
+                <td>@empleado.Correo</td>
+                <td>
+                    <a asp-controller="Empleado"
+                       asp-action="Editar"
+                       asp-route-id="@empleado.IdEmpleado"
+                       class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+                    <a asp-controller="Empleado"
+                       asp-action="Eliminar"
+                       asp-route-id="@empleado.IdEmpleado"
+                       class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

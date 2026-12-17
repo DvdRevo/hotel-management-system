@@ -1,0 +1,90 @@
+@model HotelMVC.Models.Empleado
+
+@{
+    ViewData["Title"] = "Nuevo Empleado";
+}
+
+<h1 class="mb-4">Nuevo Empleado</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+
+        @ViewBag.Error
+
+    </div>
+}
+
+<form asp-action="Crear" method="post">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Nombre
+        </label>
+
+        <input asp-for="Nombre"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Apellido
+        </label>
+
+        <input asp-for="Apellido"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Cargo
+        </label>
+
+        <input asp-for="Cargo"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Telefono
+        </label>
+
+        <input asp-for="Telefono"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Correo
+        </label>
+
+        <input asp-for="Correo"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Guardar
+
+    </button>
+
+    <a asp-controller="Empleado"
+       asp-action="Index"
+       class="btn btn-secondary">
+
+        Regresar
+
+    </a>
+
+</form>

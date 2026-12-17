@@ -1,0 +1,135 @@
+@model List<HotelMVC.Models.HabitacionLista>
+
+@{
+    ViewData["Title"] = "Habitaciones";
+    string? filtroActivo = ViewBag.FiltroEstado as string;
+}
+
+<h1 class="mb-4">Listado de Habitaciones</h1>
+
+<!-- =========================================
+     BOTONES PRINCIPALES
+========================================= -->
+
+<div class="mb-3 d-flex gap-2 flex-wrap">
+
+    <a asp-controller="Habitacion"
+       asp-action="Crear"
+       class="btn btn-success">
+        Nueva Habitacion
+    </a>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        &#8962; Regresar a Inicio
+    </a>
+
+</div>
+
+<!-- =========================================
+     FILTROS POR ESTADO
+========================================= -->
+
+<div class="mb-3 d-flex gap-2 flex-wrap align-items-center">
+
+    <span class="fw-semibold me-1">Filtrar por Estado:</span>
+
+    <a asp-controller="Habitacion"
+       asp-action="Index"
+       class="btn btn-sm @(string.IsNullOrEmpty(filtroActivo) ? "btn-dark" : "btn-outline-dark")">
+        Todos
+    </a>
+
+    <a asp-controller="Habitacion"
+       asp-action="Index"
+       asp-route-filtroEstado="Disponible"
+       class="btn btn-sm @(filtroActivo == "Disponible" ? "btn-success" : "btn-outline-success")">
+        Disponible
+    </a>
+
+    <a asp-controller="Habitacion"
+       asp-action="Index"
+       asp-route-filtroEstado="Ocupada"
+       class="btn btn-sm @(filtroActivo == "Ocupada" ? "btn-danger" : "btn-outline-danger")">
+        Ocupada
+    </a>
+
+    <a asp-controller="Habitacion"
+       asp-action="Index"
+       asp-route-filtroEstado="Mantenimiento"
+       class="btn btn-sm @(filtroActivo == "Mantenimiento" ? "btn-warning" : "btn-outline-warning")">
+        Mantenimiento
+    </a>
+
+</div>
+
+@if (!string.IsNullOrEmpty(filtroActivo))
+{
+    <div class="alert alert-info py-2 mb-3">
+        Mostrando habitaciones con estado: <strong>@filtroActivo</strong>
+        &nbsp;|&nbsp;
+        <a asp-controller="Habitacion" asp-action="Index" class="alert-link">
+            Ver todas
+        </a>
+    </div>
+}
+
+<!-- =========================================
+     TABLA HABITACIONES
+========================================= -->
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Hotel</th>
+            <th>Tipo Habitacion</th>
+            <th>Numero</th>
+            <th>Piso</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var habitacion in Model)
+        {
+            <tr>
+                <td>@habitacion.IdHabitacion</td>
+                <td>@habitacion.Hotel</td>
+                <td>@habitacion.TipoHabitacion</td>
+                <td>@habitacion.NumeroHabitacion</td>
+                <td>@habitacion.Piso</td>
+                <td>
+                    @{
+                        string badgeClass = habitacion.Estado switch
+                        {
+                            "Disponible"   => "badge bg-success",
+                            "Ocupada"      => "badge bg-danger",
+                            "Mantenimiento"=> "badge bg-warning text-dark",
+                            _              => "badge bg-secondary"
+                        };
+                    }
+                    <span class="@badgeClass">@habitacion.Estado</span>
+                </td>
+                <td>
+                    <a asp-controller="Habitacion"
+                       asp-action="Editar"
+                       asp-route-id="@habitacion.IdHabitacion"
+                       class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+                    <a asp-controller="Habitacion"
+                       asp-action="Eliminar"
+                       asp-route-id="@habitacion.IdHabitacion"
+                       class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

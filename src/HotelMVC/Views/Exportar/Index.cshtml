@@ -1,0 +1,262 @@
+@model HotelMVC.Models.ExportarModel
+
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4 mb-2">
+        Reportes
+    </h1>
+    <p class="lead text-muted">
+        Selecciona el formato y las tablas que deseas exportar
+    </p>
+</div>
+
+@* Error message if no tables were selected *@
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mx-auto" style="max-width:700px;" role="alert">
+        <strong>⚠️</strong> @ViewBag.Error
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="mx-auto" style="max-width: 700px;">
+
+    <form method="post" asp-controller="Exportar" asp-action="Index">
+
+        @* ─────────────────────────────────────────
+           SECTION 1 — FORMAT SELECTOR
+        ───────────────────────────────────────── *@
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">📄 Formato del Archivo</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    Elige el formato en el que se exportarán los datos:
+                </p>
+
+                <div class="d-flex gap-4 flex-wrap">
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input formato-radio"
+                               type="radio"
+                               name="Formato"
+                               id="formatoCsv"
+                               value="csv"
+                               @(Model.Formato == "csv" || string.IsNullOrEmpty(Model.Formato) ? "checked" : "") />
+                        <label class="form-check-label fw-semibold" for="formatoCsv">
+                            📊 CSV
+                            <span class="text-muted fw-normal">— Separado por comas, abre en Excel</span>
+                        </label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input formato-radio"
+                               type="radio"
+                               name="Formato"
+                               id="formatoTxt"
+                               value="txt"
+                               @(Model.Formato == "txt" ? "checked" : "") />
+                        <label class="form-check-label fw-semibold" for="formatoTxt">
+                            📝 TXT
+                            <span class="text-muted fw-normal">— Texto plano con separadores</span>
+                        </label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input formato-radio"
+                               type="radio"
+                               name="Formato"
+                               id="formatoPdf"
+                               value="pdf"
+                               @(Model.Formato == "pdf" ? "checked" : "") />
+                        <label class="form-check-label fw-semibold" for="formatoPdf">
+                            📕 PDF
+                            <span class="text-muted fw-normal">— Documento listo para archivar</span>
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        @* ─────────────────────────────────────────
+           SECTION 2 — TABLE CHECKBOXES
+        ───────────────────────────────────────── *@
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">🗂️ Tablas de la Base de Datos</h5>
+                <div class="d-flex gap-2">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-light"
+                            onclick="seleccionarTodas()">
+                        Seleccionar todas
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-light"
+                            onclick="deseleccionarTodas()">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                @* ── Tablas generales ── *@
+                <p class="text-muted small mb-2 fw-semibold">Tablas generales</p>
+                <div class="row row-cols-2 g-3 mb-3">
+                    @{
+                        var tablasNormales = Model.TablasDisponibles
+                            .Where(t => !t.StartsWith("Habitaciones_"))
+                            .ToList();
+                    }
+                    @foreach (var tabla in tablasNormales)
+                    {
+                        <div class="col">
+                            <div class="form-check export-tabla-item p-3 border rounded">
+                                <input class="form-check-input tabla-checkbox"
+                                       type="checkbox"
+                                       name="TablasSeleccionadas"
+                                       value="@tabla"
+                                       id="tabla_@tabla"
+                                       @(Model.TablasSeleccionadas.Contains(tabla) ? "checked" : "") />
+                                <label class="form-check-label w-100" for="tabla_@tabla">
+                                    <span class="tabla-nombre fw-semibold">@tabla</span>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @* ── Habitaciones por Estado ── *@
+                <hr class="my-3" />
+                <p class="text-muted small mb-2 fw-semibold">🛏️ Habitaciones por Estado</p>
+                <div class="row row-cols-2 g-3">
+                    @{
+                        var tablasEstado = new[]
+                        {
+                            ("Habitaciones_Disponibles",   "✅ Disponibles",        "text-success"),
+                            ("Habitaciones_Ocupadas",      "🔴 Ocupadas",           "text-danger"),
+                            ("Habitaciones_Mantenimiento", "🔧 En Mantenimiento",   "text-warning")
+                        };
+                    }
+                    @foreach (var (valor, etiqueta, colorClass) in tablasEstado)
+                    {
+                        <div class="col">
+                            <div class="form-check export-tabla-item p-3 border rounded">
+                                <input class="form-check-input tabla-checkbox"
+                                       type="checkbox"
+                                       name="TablasSeleccionadas"
+                                       value="@valor"
+                                       id="tabla_@valor"
+                                       @(Model.TablasSeleccionadas.Contains(valor) ? "checked" : "") />
+                                <label class="form-check-label w-100" for="tabla_@valor">
+                                    <span class="tabla-nombre fw-semibold @colorClass">@etiqueta</span>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @* Live counter *@
+                <div class="mt-3 text-muted small">
+                    <span id="contadorTablas">0</span> tabla(s) seleccionada(s)
+                    — <span id="tipoDescarga">selecciona al menos una tabla</span>
+                </div>
+
+            </div>
+        </div>
+
+        @* ─────────────────────────────────────────
+           SECTION 3 — ACTION BUTTONS
+        ───────────────────────────────────────── *@
+        <div class="d-flex justify-content-center gap-3">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-secondary btn-lg px-4">
+                ← Cancelar
+            </a>
+
+            <button type="submit" class="btn btn-success btn-lg px-5">
+                ⬇️ Exportar
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+@* ─────────────────────────────────────────
+   STYLES
+───────────────────────────────────────── *@
+<style>
+    .export-tabla-item {
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+        background-color: #f8f9fa;
+    }
+    .export-tabla-item:hover {
+        background-color: #e9ecef;
+        border-color: #adb5bd !important;
+    }
+    .export-tabla-item:has(.form-check-input:checked) {
+        background-color: #d1e7dd;
+        border-color: #198754 !important;
+    }
+    .tabla-nombre { font-size: 0.95rem; }
+</style>
+
+@* ─────────────────────────────────────────
+   SCRIPTS
+───────────────────────────────────────── *@
+@section Scripts {
+    <script>
+
+        function actualizarContador() {
+            const checkboxes    = document.querySelectorAll('.tabla-checkbox');
+            const seleccionadas = Array.from(checkboxes).filter(c => c.checked).length;
+            const formatoPdf    = document.getElementById('formatoPdf').checked;
+
+            document.getElementById('contadorTablas').textContent = seleccionadas;
+
+            const tipoDescarga = document.getElementById('tipoDescarga');
+
+            if (seleccionadas === 0) {
+                tipoDescarga.textContent = 'selecciona al menos una tabla';
+            } else if (formatoPdf && seleccionadas === 1) {
+                tipoDescarga.textContent = 'se descargará 1 archivo PDF';
+            } else if (formatoPdf && seleccionadas > 1) {
+                tipoDescarga.textContent =
+                    'se descargará un ZIP con ' + seleccionadas + ' archivos PDF';
+            } else if (seleccionadas === 1) {
+                tipoDescarga.textContent = 'se descargará 1 archivo individual';
+            } else {
+                tipoDescarga.textContent =
+                    'se descargará un ZIP con ' + seleccionadas + ' archivos';
+            }
+        }
+
+        function seleccionarTodas() {
+            document.querySelectorAll('.tabla-checkbox').forEach(c => c.checked = true);
+            actualizarContador();
+        }
+
+        function deseleccionarTodas() {
+            document.querySelectorAll('.tabla-checkbox').forEach(c => c.checked = false);
+            actualizarContador();
+        }
+
+        document.querySelectorAll('.tabla-checkbox').forEach(c =>
+            c.addEventListener('change', actualizarContador));
+
+        document.querySelectorAll('.formato-radio').forEach(r =>
+            r.addEventListener('change', actualizarContador));
+
+        actualizarContador();
+
+    </script>
+}

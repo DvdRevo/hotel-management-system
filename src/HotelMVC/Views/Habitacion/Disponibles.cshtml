@@ -1,0 +1,69 @@
+@model List<HotelMVC.Models.HabitacionDisponible>
+
+@{
+    ViewData["Title"] = "Habitaciones Disponibles";
+}
+
+<h1 class="mb-4">Habitaciones Disponibles</h1>
+
+<!-- =========================================
+     BOTONES PRINCIPALES
+========================================= -->
+
+<div class="mb-3 d-flex gap-2 flex-wrap">
+
+    <a asp-controller="Habitacion"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        ← Todas las Habitaciones
+    </a>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        &#8962; Regresar a Inicio
+    </a>
+
+</div>
+
+<div class="alert alert-success py-2 mb-3">
+    Mostrando solo habitaciones con estado: <strong>Disponible</strong>
+    — @Model.Count habitacion(es) encontrada(s)
+</div>
+
+<!-- =========================================
+     TABLA — mismo diseño que Habitaciones/Index
+========================================= -->
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Hotel</th>
+            <th>Tipo Habitacion</th>
+            <th>Numero</th>
+            <th>Piso</th>
+            <th>Estado</th>
+            <th>Costo por Noche</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var habitacion in Model)
+        {
+            <tr>
+                <td>@habitacion.IdHabitacion</td>
+                <td>@habitacion.Hotel</td>
+                <td>@habitacion.TipoHabitacion</td>
+                <td>@habitacion.NumeroHabitacion</td>
+                <td>@habitacion.Piso</td>
+                <td>
+                    <span class="badge bg-success">@habitacion.Estado</span>
+                </td>
+                <td>Q @habitacion.PrecioBase.ToString("F2")</td>
+            </tr>
+        }
+    </tbody>
+
+</table>

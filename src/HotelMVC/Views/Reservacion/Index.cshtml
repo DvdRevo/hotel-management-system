@@ -1,0 +1,110 @@
+@model List<HotelMVC.Models.ReservacionLista>
+
+@{
+    ViewData["Title"] = "Reservaciones";
+}
+
+<h1 class="mb-4">Listado de Reservaciones</h1>
+
+<!-- =========================================
+     BUSQUEDA POR ID
+========================================= -->
+
+<form asp-controller="Reservacion"
+      asp-action="Buscar"
+      method="get"
+      class="row mb-4">
+
+    <div class="col-md-3">
+        <input type="number"
+               name="id"
+               class="form-control"
+               placeholder="Buscar reservacion por ID" />
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit"
+                class="btn btn-primary">
+            Buscar
+        </button>
+    </div>
+
+</form>
+
+<!-- =========================================
+     BOTONES
+========================================= -->
+
+<div class="mb-3 d-flex gap-2">
+
+    <a asp-controller="Reservacion"
+       asp-action="Crear"
+       class="btn btn-success">
+        Nueva Reservacion
+    </a>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        &#8962; Regresar a Inicio
+    </a>
+
+</div>
+
+<!-- =========================================
+     TABLA RESERVACIONES
+========================================= -->
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Empleado</th>
+            <th>Hotel</th>
+            <th>Habitacion</th>
+            <th>Entrada</th>
+            <th>Salida</th>
+            <th>Estado</th>
+            <th class="text-end">Precio Noche</th>
+            <th class="text-center">Noches</th>
+            <th class="text-end">Subtotal</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var reservacion in Model)
+        {
+            <tr>
+                <td>@reservacion.IdReservacion</td>
+                <td>@reservacion.Cliente</td>
+                <td>@reservacion.Empleado</td>
+                <td>@reservacion.Hotel</td>
+                <td>@reservacion.NumeroHabitacion</td>
+                <td>@reservacion.FechaEntrada</td>
+                <td>@reservacion.FechaSalida</td>
+                <td>@reservacion.Estado</td>
+                <td class="text-end text-nowrap">Q&nbsp;@reservacion.PrecioNoche.ToString("F2")</td>
+                <td class="text-center">@reservacion.CantidadNoches</td>
+                <td class="text-end text-nowrap">Q&nbsp;@reservacion.Subtotal.ToString("F2")</td>
+                <td>
+                    <a asp-controller="Reservacion"
+                       asp-action="Editar"
+                       asp-route-id="@reservacion.IdReservacion"
+                       class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+                    <a asp-controller="Reservacion"
+                       asp-action="Eliminar"
+                       asp-route-id="@reservacion.IdReservacion"
+                       class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

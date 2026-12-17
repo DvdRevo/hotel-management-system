@@ -1,0 +1,175 @@
+@model HotelMVC.Models.Habitacion
+
+@{
+    ViewData["Title"] = "Nueva Habitacion";
+}
+
+<h1 class="mb-4">Nueva Habitacion</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form asp-action="Crear" method="post" id="formCrear">
+
+    <!-- =========================================
+         HOTEL (dropdown)
+    ========================================= -->
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Hotel</label>
+        <select asp-for="IdHotel"
+                class="form-select"
+                id="hotelSelect">
+            <option value="0">-- Seleccione un hotel --</option>
+            @if (ViewBag.Hoteles != null)
+            {
+                @foreach (var hotel in ViewBag.Hoteles)
+                {
+                    <option value="@hotel.IdHotel">
+                        @hotel.Nombre — @hotel.Ciudad
+                    </option>
+                }
+            }
+        </select>
+    </div>
+
+    <!-- =========================================
+         TIPO DE HABITACION (dropdown)
+    ========================================= -->
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Tipo de Habitacion</label>
+        <select asp-for="IdTipoHabitacion" class="form-select">
+            <option value="0">-- Seleccione un tipo --</option>
+            @if (ViewBag.Tipos != null)
+            {
+                @foreach (var tipo in ViewBag.Tipos)
+                {
+                    <option value="@tipo.IdTipoHabitacion">
+                        @tipo.Nombre — Q @tipo.PrecioBase.ToString("F2")
+                    </option>
+                }
+            }
+        </select>
+    </div>
+
+    <!-- =========================================
+         NUMERO DE HABITACION (smart dropdown)
+    ========================================= -->
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Numero de Habitacion</label>
+        @if (ViewBag.NumerosDisponibles != null)
+        {
+            <select asp-for="NumeroHabitacion" class="form-select">
+                <option value="0">-- Seleccione un numero --</option>
+                @foreach (var num in ViewBag.NumerosDisponibles)
+                {
+                    <option value="@num.Numero">
+                        @num.Numero
+                    </option>
+                }
+            </select>
+            <div class="form-text">
+                Solo se muestran numeros disponibles (sin ocupar).
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info py-2">
+                Seleccione un hotel primero para ver los numeros disponibles.
+            </div>
+            <input asp-for="NumeroHabitacion" type="hidden" value="0" />
+        }
+    </div>
+
+    <!-- =========================================
+         PISO (smart dropdown based on hotel)
+    ========================================= -->
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Piso</label>
+        @if (ViewBag.Pisos != null)
+        {
+            <select asp-for="Piso" class="form-select">
+                <option value="0">-- Seleccione un piso --</option>
+                @foreach (var p in ViewBag.Pisos)
+                {
+                    <option value="@p">
+                        Piso @p
+                    </option>
+                }
+            </select>
+        }
+        else
+        {
+            <div class="alert alert-info py-2">
+                Seleccione un hotel primero para ver los pisos disponibles.
+            </div>
+            <input asp-for="Piso" type="hidden" value="0" />
+        }
+    </div>
+
+    <!-- =========================================
+         ESTADO
+    ========================================= -->
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Estado</label>
+        <select asp-for="Estado" class="form-select">
+            <option value="Disponible">Disponible</option>
+            <option value="Ocupada">Ocupada</option>
+            <option value="Mantenimiento">Mantenimiento</option>
+        </select>
+    </div>
+
+    <!-- =========================================
+         BOTONES
+    ========================================= -->
+
+    @if (ViewBag.NumerosDisponibles != null)
+    {
+        <button type="submit" class="btn btn-primary">
+            Guardar
+        </button>
+    }
+
+    <a asp-controller="Habitacion"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Regresar
+    </a>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        &#8962; Regresar a Inicio
+    </a>
+
+</form>
+
+<!-- =========================================
+     SCRIPT: Reload page when hotel changes
+     (same pattern as Nueva Reservacion)
+========================================= -->
+
+<script>
+    document
+        .getElementById("hotelSelect")
+        .addEventListener("change", function () {
+
+            const url = new URL(window.location.href);
+            url.searchParams.set("idHotel", this.value);
+
+            // Preserve other selections across reload
+            const idTipo = document.querySelector("select[name='IdTipoHabitacion']");
+            if (idTipo) url.searchParams.set("idTipoHabitacion", idTipo.value);
+
+            const estado = document.querySelector("select[name='Estado']");
+            if (estado) url.searchParams.set("estado", estado.value);
+
+            window.location.href = url.toString();
+        });
+</script>

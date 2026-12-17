@@ -1,0 +1,311 @@
+@model HotelMVC.Models.Reservacion
+
+@{
+    ViewData["Title"] = "Nueva Reservacion";
+}
+
+<h1 class="mb-4">Nueva Reservacion</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+
+        @ViewBag.Error
+
+    </div>
+}
+
+<form asp-action="Crear" method="post" id="formReservacion">
+
+    <!-- =========================================
+         CLIENTE
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Cliente
+        </label>
+
+        <select asp-for="IdCliente"
+                class="form-select"
+                id="clienteSelect">
+
+            <option value="">
+                Seleccione un cliente
+            </option>
+
+            @foreach (var cliente in ViewBag.Clientes)
+            {
+                <option value="@cliente.Id">
+
+                    @cliente.Id -
+                    @cliente.Nombre
+                    @cliente.Apellido
+
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <!-- =========================================
+         EMPLEADO
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Empleado
+        </label>
+
+        <select asp-for="IdEmpleado"
+                class="form-select"
+                id="empleadoSelect">
+
+            <option value="">
+                Seleccione un empleado
+            </option>
+
+            @foreach (var empleado in ViewBag.Empleados)
+            {
+                <option value="@empleado.IdEmpleado">
+
+                    @empleado.IdEmpleado -
+                    @empleado.Nombre
+                    @empleado.Apellido
+
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <!-- =========================================
+         HOTEL
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Hotel
+        </label>
+
+        <select asp-for="IdHotel"
+                class="form-select"
+                id="hotelSelect">
+
+            <option value="">
+                Seleccione un hotel
+            </option>
+
+            @foreach (var hotel in ViewBag.Hoteles)
+            {
+                <option value="@hotel.IdHotel">
+
+                    @hotel.IdHotel -
+                    @hotel.Nombre
+
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <!-- =========================================
+         HABITACIONES DISPONIBLES
+    ========================================= -->
+
+    @if (ViewBag.Habitaciones != null)
+    {
+        <div class="mb-3">
+
+            <label class="form-label">
+                Habitacion <span class="text-success fw-semibold">(solo disponibles)</span>
+            </label>
+
+            <select asp-for="IdHabitacion"
+                    class="form-select">
+
+                <option value="">
+                    Seleccione una habitacion
+                </option>
+
+                @foreach (var habitacion in ViewBag.Habitaciones)
+                {
+                    <option value="@habitacion.IdHabitacion">
+
+                        @habitacion.IdHabitacion -
+                        @habitacion.TipoHabitacion -
+                        Habitacion @habitacion.NumeroHabitacion -
+                        Q @habitacion.PrecioBase
+
+                    </option>
+                }
+
+            </select>
+
+        </div>
+    }
+
+    <!-- =========================================
+         FECHA ENTRADA
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Fecha Entrada
+        </label>
+
+        <input asp-for="FechaEntrada"
+               type="date"
+               class="form-control"
+               id="fechaEntrada" />
+
+    </div>
+
+    <!-- =========================================
+         FECHA SALIDA
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Fecha Salida
+        </label>
+
+        <input asp-for="FechaSalida"
+               type="date"
+               class="form-control"
+               id="fechaSalida" />
+
+    </div>
+
+    <!-- =========================================
+         ESTADO
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Estado
+        </label>
+
+        <select asp-for="Estado"
+                class="form-select"
+                id="estadoSelect">
+
+            <option value="">
+                Seleccione un estado
+            </option>
+
+            <option value="Pendiente">
+                Pendiente
+            </option>
+
+            <option value="Confirmada">
+                Confirmada
+            </option>
+
+            <option value="Completada">
+                Completada
+            </option>
+
+            <option value="Cancelada">
+                Cancelada
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- =========================================
+         COMENTARIOS
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Comentarios
+        </label>
+
+        <textarea asp-for="Comentarios"
+                  class="form-control"
+                  id="comentariosText"></textarea>
+
+    </div>
+
+    <!-- =========================================
+         BOTONES
+    ========================================= -->
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Guardar
+
+    </button>
+
+    <a asp-controller="Reservacion"
+       asp-action="Index"
+       class="btn btn-secondary">
+
+        Regresar
+
+    </a>
+
+</form>
+
+<script>
+
+    document
+        .getElementById("hotelSelect")
+        .addEventListener("change", function () {
+
+            const url =
+                new URL(window.location.href);
+
+            url.searchParams.set(
+                "idHotel",
+                this.value
+            );
+
+            url.searchParams.set(
+                "idCliente",
+                document.getElementById("clienteSelect").value
+            );
+
+            url.searchParams.set(
+                "idEmpleado",
+                document.getElementById("empleadoSelect").value
+            );
+
+            url.searchParams.set(
+                "fechaEntrada",
+                document.getElementById("fechaEntrada").value
+            );
+
+            url.searchParams.set(
+                "fechaSalida",
+                document.getElementById("fechaSalida").value
+            );
+
+            url.searchParams.set(
+                "estado",
+                document.getElementById("estadoSelect").value
+            );
+
+            url.searchParams.set(
+                "comentarios",
+                document.getElementById("comentariosText").value
+            );
+
+            window.location.href =
+                url.toString();
+        });
+
+</script>

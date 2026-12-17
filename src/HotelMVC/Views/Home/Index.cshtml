@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+
+    <h1 class="display-4 mb-4">
+        Grupo Hotelero "Los Engasaurios"
+    </h1>
+
+    <p class="lead mb-5">
+        Proyecto Final - Programación 1
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+        <a asp-controller="Cliente"
+           asp-action="Index"
+           class="btn btn-primary btn-lg">
+            Clientes
+        </a>
+
+        <a asp-controller="Reservacion"
+           asp-action="Index"
+           class="btn btn-success btn-lg">
+            Reservaciones
+        </a>
+
+        <a asp-controller="Habitacion"
+           asp-action="Index"
+           class="btn btn-warning btn-lg">
+            Habitaciones
+        </a>
+
+        <a asp-controller="Hotel"
+           asp-action="Index"
+           class="btn btn-info btn-lg">
+            Hoteles
+        </a>
+
+        <a asp-controller="Empleado"
+           asp-action="Index"
+           class="btn btn-dark btn-lg">
+            Empleados
+        </a>
+
+        <a asp-controller="Exportar"
+           asp-action="Index"
+           class="btn btn-danger btn-lg">
+            📊 Reportes
+        </a>
+
+    </div>
+
+</div>

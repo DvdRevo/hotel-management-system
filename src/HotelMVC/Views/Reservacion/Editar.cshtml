@@ -1,0 +1,193 @@
+@model HotelMVC.Models.Reservacion
+
+@{
+    ViewData["Title"] = "Editar Reservacion";
+}
+
+<h1 class="mb-4">Editar Reservacion</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+
+        @ViewBag.Error
+
+    </div>
+}
+
+<form asp-action="Editar" method="post">
+
+    <!-- =========================================
+         ID RESERVACION
+    ========================================= -->
+
+    <input asp-for="IdReservacion" type="hidden" />
+
+    <!-- =========================================
+         ID HABITACION
+    ========================================= -->
+
+    <input asp-for="IdHabitacion" type="hidden" />
+
+    <!-- =========================================
+         CLIENTE
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            ID Cliente
+        </label>
+
+        <input asp-for="IdCliente"
+               class="form-control" />
+
+    </div>
+
+    <!-- =========================================
+         EMPLEADO
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            ID Empleado
+        </label>
+
+        <input asp-for="IdEmpleado"
+               class="form-control" />
+
+    </div>
+
+    <!-- =========================================
+         HOTEL
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            ID Hotel
+        </label>
+
+        <input asp-for="IdHotel"
+               class="form-control" />
+
+    </div>
+
+    <!-- =========================================
+         FECHA ENTRADA
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Fecha Entrada
+        </label>
+
+        <input asp-for="FechaEntrada"
+               type="date"
+               class="form-control" />
+
+    </div>
+
+    <!-- =========================================
+         FECHA SALIDA
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Fecha Salida
+        </label>
+
+        <input asp-for="FechaSalida"
+               type="date"
+               class="form-control" />
+
+    </div>
+
+    <!-- =========================================
+         TOTAL (SOLO LECTURA)
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Total
+        </label>
+
+        <input asp-for="Total"
+               class="form-control"
+               readonly />
+
+    </div>
+
+    <!-- =========================================
+         ESTADO
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Estado
+        </label>
+
+        <select asp-for="Estado"
+                class="form-select">
+
+            <option value="Pendiente">
+                Pendiente
+            </option>
+
+            <option value="Confirmada">
+                Confirmada
+            </option>
+
+            <option value="Completada">
+                Completada
+            </option>
+
+            <option value="Cancelada">
+                Cancelada
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- =========================================
+         COMENTARIOS
+    ========================================= -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Comentarios
+        </label>
+
+        <textarea asp-for="Comentarios"
+                  class="form-control">
+        </textarea>
+
+    </div>
+
+    <!-- =========================================
+         BOTONES
+    ========================================= -->
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Guardar Cambios
+
+    </button>
+
+    <a asp-controller="Reservacion"
+       asp-action="Index"
+       class="btn btn-secondary">
+
+        Regresar
+
+    </a>
+
+</form>
